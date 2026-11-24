@@ -14,3 +14,8 @@
 /faucet          /builders/universal-hybrid-substrate-faucet/ 301
 /scure-sr25519   /builders/scure-sr25519/ 301
 /roadmap         /builders/          301
+
+# Event microsites
+/events/ah2025   /events/AH2025/ 301
+/events/ah2025/  /events/AH2025/ 301
+/events          /education/hackathons/ 302

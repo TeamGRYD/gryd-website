@@ -1,0 +1,85 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/work",
+      "destination": "/builders/",
+      "permanent": true
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "/builders/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "destination": "/education/",
+      "permanent": true
+    },
+    {
+      "source": "/learn/:path*",
+      "destination": "/education/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/community",
+      "destination": "/contribute/",
+      "permanent": true
+    },
+    {
+      "source": "/community/:path*",
+      "destination": "/contribute/",
+      "permanent": true
+    },
+    {
+      "source": "/journal",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/journal/:path*",
+      "destination": "/blog/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/research",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/collab",
+      "destination": "/delegate/",
+      "permanent": true
+    },
+    {
+      "source": "/partner",
+      "destination": "/delegate/",
+      "permanent": true
+    },
+    {
+      "source": "/workshops",
+      "destination": "/education/workshops/",
+      "permanent": true
+    },
+    {
+      "source": "/faucet",
+      "destination": "/builders/universal-hybrid-substrate-faucet/",
+      "permanent": true
+    },
+    {
+      "source": "/scure-sr25519",
+      "destination": "/builders/scure-sr25519/",
+      "permanent": true
+    },
+    {
+      "source": "/roadmap",
+      "destination": "/builders/",
+      "permanent": true
+    },
+    {
+      "source": "/events",
+      "destination": "/education/hackathons/",
+      "permanent": false
+    }
+  ]
+}

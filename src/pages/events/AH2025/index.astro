@@ -1,0 +1,365 @@
+---
+/**
+ * /events/AH2025/ — Polkadot AssetHub Hackathon 2025.
+ * Content ported from the event microsite (github.com/MontaQLabs/PAH, hackathon.montaq.org)
+ * and restyled as a GRYD drawing sheet. Facts on results come from src/content/events/assethub-hackathon-2025.md.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SheetHead from '../../../components/SheetHead.astro';
+import Iso from '../../../components/Iso.astro';
+import Stamp from '../../../components/Stamp.astro';
+import Sources from '../../../components/Sources.astro';
+import CTASheet from '../../../components/CTASheet.astro';
+import { PAGE_META } from '../../../lib/pages';
+import { ORG_ID } from '../../../lib/schema';
+import { absUrl } from '../../../lib/site';
+import banner from '../../../assets/events/ah2025/banner.jpeg';
+import montaq from '../../../assets/events/ah2025/montaq.jpeg';
+import polkadot from '../../../assets/events/ah2025/polkadot.png';
+
+const PATH = '/events/AH2025/';
+const meta = PAGE_META[PATH];
+const img = (g: Record<string, { default: ImageMetadata }>, file: string) => g[Object.keys(g).find((k) => k.endsWith(`/${file}`))!].default;
+const people = import.meta.glob<{ default: ImageMetadata }>('../../../assets/events/ah2025/people/*', { eager: true });
+const logos = import.meta.glob<{ default: ImageMetadata }>('../../../assets/events/ah2025/partners/*', { eager: true });
+
+const LINKS = {
+  bible: 'https://hackmd.io/36hLJMfPRGWZkXXKD8IRvQ',
+  dorahacks: 'https://dorahacks.io/hackathon/polkadot',
+  calendar: 'https://lu.ma/PolkaVM',
+  finale: 'https://luma.com/9ioo5rwo',
+  discord: 'https://discord.gg/BZWkdy5w5b',
+  students: 'https://t.me/StudentsCollective',
+};
+
+const schedule = [
+  { stage: 'Registrations close', date: '29 May 2025', where: 'Online' },
+  { stage: 'Opening ceremony', date: '30 May 2025', where: 'Online' },
+  { stage: 'Eliminator round', date: '30 May – 6 Jun 2025', where: 'Online', key: true },
+  { stage: 'Road to AssetHub meetups', date: '31 May – 1 Jun 2025', where: '5 cities' },
+  { stage: 'Mini-workshops: Solidity to PolkaVM Decoded · Web3 from a Frontend Perspective', date: '2–3 Jun 2025', where: 'YouTube' },
+  { stage: 'AMA & live demo', date: '4 Jun 2025', where: 'YouTube' },
+  { stage: 'Finale', date: '14–16 Jun 2025', where: 'Villa Calangute, Goa', key: true },
+];
+
+const categories = ['Smart Contracts', 'AI', 'DePIN', 'AI Agents', 'Tooling', 'Open Track'];
+const criteria = [
+  'Technical implementation quality within PolkaVM',
+  'Innovative and self-contained logic using Solidity smart contracts',
+  'Practical value, relevance and potential impact on the Polkadot ecosystem',
+];
+const network: [string, string][] = [
+  ['Network', 'PAssetHub – Contracts Testnet'],
+  ['Chain ID', '420420422 (0x190F1B46)'],
+  ['Currency', 'PAS · 18 decimals'],
+  ['RPC', 'https://testnet-passet-hub-eth-rpc.polkadot.io/'],
+  ['Explorer', 'https://blockscout-passet-hub.parity-testnet.parity.io/'],
+];
+
+const prizes = [
+  { place: '1st', amount: 1500, note: 'Grand prize' },
+  { place: '2nd', amount: 1000 },
+  { place: '3rd', amount: 500 },
+];
+const pool = prizes.reduce((s, p) => s + p.amount, 0);
+
+const requirements = [
+  'Projects must be new and not previously developed',
+  'All code must be open source and properly documented',
+  'Projects must be submitted before the deadline',
+];
+
+const meetups = [
+  { city: 'Mumbai', day: '31 May', dow: 'Sat', time: '12:00–15:00', luma: 'https://luma.com/0r3qbfvz' },
+  { city: 'Bangalore', day: '31 May', dow: 'Sat', time: '17:00–19:00', luma: 'https://luma.com/79a7flh8' },
+  { city: 'Delhi', day: '31 May', dow: 'Sat', time: '17:00–18:00', luma: 'https://luma.com/w88g6l1j' },
+  { city: 'Hyderabad', day: '1 Jun', dow: 'Sun', time: '18:00–22:00', luma: 'https://luma.com/7m7vn26g' },
+  { city: 'Lucknow', day: '1 Jun', dow: 'Sun', time: '17:00–19:00', luma: 'https://luma.com/22id7y1y' },
+];
+
+const crew = [
+  { name: 'Abhiraj Mengade', role: 'Judge', file: 'abhiraj.jpeg', href: 'https://www.linkedin.com/in/abhiraj-mengade/', via: 'LinkedIn' },
+  { name: 'Shankar Warang', role: 'Judge', file: 'Shankar.png', href: 'https://www.linkedin.com/in/shankar-warang/', via: 'LinkedIn' },
+  { name: 'Parth Mittal', role: 'Judge', file: 'parth.jpeg', href: 'https://www.linkedin.com/in/mittal-parth', via: 'LinkedIn' },
+  { name: 'Haoyang Li', role: 'Judge', file: 'haoyang.jpeg', href: 'https://www.linkedin.com/in/haoyang-li-eu', via: 'LinkedIn' },
+  { name: '0xSmit', role: 'Judge', file: '0xSmit.jpg', href: 'https://ae.linkedin.com/in/0xsmit', via: 'LinkedIn' },
+  { name: 'C. Gagan Babu', role: 'Judge', file: 'Gagan.jpg', href: 'https://www.linkedin.com/in/c-gagan-babu-0903b01b6/', via: 'LinkedIn' },
+  { name: 'Raj Raorane', role: 'Mentor', file: 'Raj.jpg', href: 'https://www.linkedin.com/in/raj-raorane-45b2b4166/', via: 'LinkedIn' },
+  { name: 'Pranav Pawar', role: 'Mentor', file: 'Pranav.jpg', href: 'https://x.com/pranavcpawar', via: 'X' },
+  { name: 'Prashant Saundalkar', role: 'Mentor', file: 'Prashant.jpg', href: 'https://www.linkedin.com/in/prashant-saundalkar-80b76018a/', via: 'LinkedIn' },
+  { name: 'Rama Jha', role: 'Mentor', file: 'Rama.jpg', href: 'https://www.linkedin.com/in/rama-jha/', via: 'LinkedIn' },
+];
+
+const partners = [
+  { name: 'Web3 Mumbai', file: 'web3mumbai.png', href: 'https://x.com/weareWeb3Mumbai' },
+  { name: "Agent's Clan", file: 'agents.png', href: 'https://x.com/agentsclan2' },
+  { name: 'Lucknow DAO', file: 'lucknow_dao.jpg', href: 'https://x.com/lucknow_dao' },
+  { name: 'Polkadot Delhi', file: 'Polkadot_Delhi.png', href: 'https://x.com/Dot_Delhi' },
+  { name: '99th Floor', file: '99th_Floor.png', href: 'https://x.com/99_thFloor' },
+  { name: 'Hyderabad DAO', file: 'hyderabad_dao.jpg', href: 'https://x.com/hyderabaddao' },
+  { name: 'Bengaluru DAO', file: 'BLRDAO.jpg', href: 'https://x.com/Bengaluru_DAO' },
+  { name: 'Delhi NCR DAO', file: 'Delhi_NCR_DAO.jpg', href: 'https://x.com/Delhi_NCR_DAO' },
+  { name: 'Coding Catalyst', file: 'CodingCatalystt.png', href: 'https://x.com/CodingCatalystt' },
+  { name: 'Web3 Bhopal', file: 'Web3_Bhopal.jpg', href: 'https://x.com/Web3_Bhopal' },
+  { name: 'WNCC, IIT Bombay', file: 'WNCC_Logo.png', href: 'https://www.instagram.com/wncc.iitb/' },
+  { name: 'Dotgraphic', file: 'Dotgraphics.jpg', href: 'https://x.com/dotgraphic1' },
+];
+
+const sources = [
+  { label: 'Original event site (MontaQ Labs)', url: 'https://hackathon.montaq.org' },
+  { label: 'Event site source (github.com/MontaQLabs/PAH)', url: 'https://github.com/MontaQLabs/PAH' },
+  { label: 'Finale on Luma', url: LINKS.finale },
+  { label: 'Hackathon Bible (HackMD)', url: LINKS.bible },
+  { label: 'Winner: PolkaZK Verifier SDK (Polkadot Forum)', url: 'https://forum.polkadot.network/t/polkazk-verifier-sdk-tech-specifications/13727' },
+];
+
+const statement = 'Build the next generation of decentralized applications on Polkadot AssetHub.';
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+const schema = {
+  '@type': 'Event', name: 'Polkadot AssetHub Hackathon 2025', description: meta.description,
+  startDate: '2025-05-30', endDate: '2025-06-16',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+  location: [
+    { '@type': 'VirtualLocation', url: LINKS.dorahacks },
+    { '@type': 'Place', name: 'Villa Calangute', address: { '@type': 'PostalAddress', addressLocality: 'Goa', addressRegion: 'Goa', addressCountry: 'IN' } },
+  ],
+  organizer: [{ '@id': ORG_ID }, { '@type': 'Organization', name: 'MontaQ Labs', url: 'https://x.com/montaqlabs' }],
+  sponsor: { '@type': 'Organization', name: 'DOT Events Bounty (Polkadot)' },
+  url: absUrl(PATH), image: absUrl('/og/events/AH2025.png'), isAccessibleForFree: true,
+};
+---
+<BaseLayout title={meta.title} description={meta.description} crumbs={[{ name: 'Education', href: '/education/' }, { name: 'Hackathons', href: '/education/hackathons/' }, { name: 'AH2025', href: PATH }]} schema={[schema]}>
+  <div class="board ah">
+    <article>
+      <!-- Cover sheet -->
+      <header class="sheet" aria-labelledby="page-title">
+        <div class="cells grid-cols-1 lg:grid-cols-12">
+          <div class="pad flex flex-col pt-10 md:pt-14 lg:col-span-8">
+            <p class="label"><span class="num text-fg">AH2025</span> · Hackathon · Polkadot</p>
+            <h1 id="page-title" class="display mt-6 text-[clamp(2.3rem,6vw,5.4rem)]">AssetHub Hackathon <span class="serif text-accent">2025</span></h1>
+            <p class="lede mt-6">An online eliminator, five city meetups and a three-day finale in Goa. Builders shipped Solidity smart contracts on Polkadot AssetHub and PolkaVM.</p>
+            <div class="mt-6"><Stamp outcome="completed" label="Completed · Jun 2025" size="lg" /></div>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href={LINKS.bible} rel="noopener" class="btn btn-accent btn-ext">Hackathon Bible</a>
+              <a href={LINKS.dorahacks} rel="noopener" class="btn btn-ext">DoraHacks</a>
+              <a href={LINKS.finale} rel="noopener" class="btn btn-ext">Finale on Luma</a>
+            </div>
+          </div>
+          <div class="relative hidden items-center justify-center p-10 lg:col-span-4 lg:flex">
+            <div class="w-full max-w-[17rem]"><Iso scene="build" now /></div>
+            <span class="label absolute bottom-3 right-4">Fig. AH-0</span>
+          </div>
+        </div>
+        <dl class="cells grid-cols-2 border-t border-line md:grid-cols-4">
+          <div class="px-4 py-3 md:px-6"><dt class="label">Eliminator · Online</dt><dd class="num mt-1 text-lg md:text-xl">30 May–6 Jun</dd></div>
+          <div class="px-4 py-3 md:px-6"><dt class="label">Finale · Goa</dt><dd class="num mt-1 text-lg md:text-xl">14–16 Jun</dd></div>
+          <div class="px-4 py-3 md:px-6"><dt class="label">Prize pool</dt><dd class="num mt-1 text-lg md:text-xl">{usd(pool)}</dd></div>
+          <div class="px-4 py-3 md:px-6"><dt class="label">Registrations (Luma)</dt><dd class="num mt-1 text-lg md:text-xl">60</dd></div>
+        </dl>
+      </header>
+
+      <!-- Plate: official key visual -->
+      <section class="sheet" aria-label="Event key visual">
+        <figure class="plate">
+          <Image src={banner} alt="Polkadot AssetHub Hackathon key visual: Eliminator 30 May – 06 June, Finale at Goa 14 – 16 June, powered by Edgetributor SubDAO and MontaQ Labs" widths={[640, 960, 1440]} sizes="(min-width: 1440px) 1440px, 100vw" class="block h-auto w-full" loading="eager" />
+          <figcaption class="cells grid-cols-[auto_1fr] border-t border-line">
+            <span class="label pad-x py-2.5">Plate AH-1</span>
+            <span class="label pad-x py-2.5 text-right">Key visual · 2:1</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Statement -->
+      <section class="sheet">
+        <div class="pad py-14 md:py-20">
+          <p class="redline">Brief</p>
+          <p class="fade-words mt-5 max-w-5xl text-[clamp(1.6rem,3.4vw,2.9rem)] font-medium leading-[1.12] tracking-[-0.01em]" set:html={statement.split(' ').map((w) => `<span>${w}</span>`).join(' ')} />
+          <p class="mt-8 max-w-2xl text-dim">Organised by Edgetributor SubDAO (now GRYD) and MontaQ Labs, and powered by the Polkadot DOT Events Bounty.</p>
+        </div>
+      </section>
+
+      <!-- §01 Schedule -->
+      <section class="sheet" aria-labelledby="s-schedule">
+        <SheetHead n="01" title="Schedule" id="s-schedule" meta="IST · 2025" />
+        <ol class="cells grid-cols-1">
+          {schedule.map((s, i) => (
+            <li class:list={['row grid grid-cols-[3rem_1fr] md:grid-cols-[6rem_1fr_14rem_14rem]', { key: s.key }]}>
+              <span class="label num pad-x py-4">{String(i + 1).padStart(2, '0')}</span>
+              <span class="pad-x py-4 font-medium">{s.stage}</span>
+              <span class="num pad-x col-start-2 pb-4 text-sm text-dim md:col-start-auto md:py-4">{s.date}</span>
+              <span class="label label-fg pad-x col-start-2 pb-4 md:col-start-auto md:py-4">{s.where}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- §02 Track -->
+      <section class="sheet" aria-labelledby="s-track">
+        <SheetHead n="02" title="Track: Build on AssetHub" id="s-track" href={LINKS.bible} linkLabel="Hackathon Bible" />
+        <div class="cells grid-cols-1 lg:grid-cols-12">
+          <div class="pad py-10 lg:col-span-7">
+            <h2 class="title text-[clamp(1.6rem,3vw,2.4rem)]">One track, <span class="serif text-accent">six</span> directions</h2>
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Categories">
+              {categories.map((c) => <li class="tag">{c}</li>)}
+            </ul>
+            <h3 class="label label-fg mt-10">Evaluation criteria</h3>
+            <p class="mt-3 max-w-2xl text-dim">Projects were judged on how well they used Polkadot AssetHub and PolkaVM: innovative applications, technical excellence, creative use of Solidity within current constraints, and practical utility in the Polkadot ecosystem.</p>
+            <ol class="crit mt-6">
+              {criteria.map((c, i) => <li><span class="label num">C{i + 1}</span><span>{c}</span></li>)}
+            </ol>
+          </div>
+          <aside class="lg:col-span-5" aria-labelledby="s-net">
+            <div class="border-b border-line px-5 py-4 md:px-7"><p id="s-net" class="label label-fg">Spec · Test network</p></div>
+            <dl>
+              {network.map(([k, v]) => (
+                <div class="grid grid-cols-[6.5rem_1fr] border-b border-line">
+                  <dt class="label px-5 py-3 md:pl-7">{k}</dt>
+                  <dd class="num break-all px-5 py-3 text-[0.8125rem]">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="px-5 py-4 text-sm text-dim md:px-7">Network details as published for the hackathon. Polkadot's contract testnets have changed since, so check the current docs before you use them.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- §03 Prizes -->
+      <section class="sheet" aria-labelledby="s-prizes">
+        <SheetHead n="03" title="Prizes" id="s-prizes" meta={`Pool ${usd(pool)}`} />
+        <div class="cells grid-cols-1 md:grid-cols-3">
+          {prizes.map((p, i) => (
+            <div class:list={['pad relative py-10', { first: i === 0 }]}>
+              <p class="label">{p.place} place{p.note ? ` · ${p.note}` : ''}</p>
+              <p class="display num mt-5 text-[clamp(2.6rem,5vw,4.4rem)]">{usd(p.amount)}</p>
+              <div class="bar mt-6" style={`--w:${(p.amount / prizes[0].amount) * 100}%`} aria-hidden="true"><span></span></div>
+              {i === 0 && (
+                <div class="mt-8">
+                  <Stamp outcome="passed" label="Winner" />
+                  <p class="mt-4 font-medium">PolkaZK Verifier SDK</p>
+                  <p class="mt-1 text-sm text-dim">Jatin Sahijwani and Anirudh Singh Chouhan. A CLI and SDK that compiles Circom circuits and verifies Groth16 proofs on PolkaVM.</p>
+                  <a href="/business/curations/zk-verifier-sdk-zkama/" class="label label-fg mt-4 inline-block hover:text-accent">We curated it after the hackathon →</a>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- §04 Rules -->
+      <section class="sheet" aria-labelledby="s-rules">
+        <SheetHead n="04" title="Rules & guidelines" id="s-rules" />
+        <div class="cells grid-cols-1 md:grid-cols-2">
+          <div class="pad py-10">
+            <h3 class="title text-xl">Project requirements</h3>
+            <ol class="crit mt-6">
+              {requirements.map((r, i) => <li><span class="label num">R{i + 1}</span><span>{r}</span></li>)}
+            </ol>
+          </div>
+          <div class="pad py-10">
+            <h3 class="title text-xl">Submission process</h3>
+            <p class="mt-6 text-dim">Teams submitted their projects by opening a pull request to the hackathon's submissions repository on GitHub. Registrations stayed open until 29 May 2025.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- §05 Meetups -->
+      <section class="sheet" aria-labelledby="s-meetups">
+        <SheetHead n="05" title="Road to AssetHub meetups" id="s-meetups" meta="Polkadot Events in India" />
+        <div class="cells grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+          {meetups.map((m) => (
+            <a href={m.luma} rel="noopener" class="cell-link pad py-8">
+              <p class="label num">{m.dow} · {m.day}</p>
+              <p class="title mt-4 text-2xl">{m.city}</p>
+              <p class="num mt-2 text-sm text-dim">{m.time}</p>
+              <p class="label label-fg mt-6">Luma <span class="arrow" aria-hidden="true">↗</span></p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- §06 Mentors & judges -->
+      <section class="sheet" aria-labelledby="s-crew">
+        <SheetHead n="06" title="Mentors & judges" id="s-crew" meta={`${crew.length} people`} />
+        <ul class="cells grid-cols-2 md:grid-cols-5">
+          {crew.map((p) => (
+            <li class="cell-link crew">
+              <Image src={img(people, p.file)} alt={p.name} width={320} height={320} class="aspect-square h-auto w-full object-cover" />
+              <div class="px-4 py-3">
+                <a href={p.href} rel="noopener" class="stretch font-medium">{p.name}</a>
+                <p class="label mt-1">{p.role} · {p.via} <span class="arrow" aria-hidden="true">↗</span></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- §07 Organisers & partners -->
+      <section class="sheet" aria-labelledby="s-partners">
+        <SheetHead n="07" title="Organisers & community partners" id="s-partners" />
+        <div class="cells grid-cols-1 md:grid-cols-3">
+          <a href="/about/" class="cell-link pad py-8">
+            <p class="label">Organised by</p>
+            <p class="title mt-4 text-2xl">GRYD</p>
+            <p class="mt-1 text-sm text-dim">as Edgetributor SubDAO</p>
+          </a>
+          <a href="https://x.com/montaqlabs" rel="noopener" class="cell-link pad flex items-center gap-4 py-8">
+            <Image src={montaq} alt="" width={96} height={96} class="logo size-12" />
+            <span><span class="label block">Organised by</span><span class="title mt-2 block text-2xl">MontaQ Labs</span></span>
+          </a>
+          <div class="pad flex items-center gap-4 py-8">
+            <Image src={polkadot} alt="" width={96} height={96} class="logo size-12" />
+            <span><span class="label block">Powered by</span><span class="title mt-2 block text-2xl">DOT Events Bounty</span></span>
+          </div>
+        </div>
+        <ul class="cells grid-cols-3 border-t border-line sm:grid-cols-4 lg:grid-cols-6" aria-label="Community partners">
+          {partners.map((p) => (
+            <li class="cell-link">
+              <a href={p.href} rel="noopener" class="stretch flex flex-col items-center gap-3 px-3 py-6 text-center">
+                <Image src={img(logos, p.file)} alt="" width={128} height={128} class="logo size-14 object-contain" />
+                <span class="label">{p.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Links + references -->
+      <section class="sheet">
+        <div class="cells grid-cols-1 lg:grid-cols-12">
+          <div class="pad py-10 lg:col-span-8"><Sources sources={sources} /></div>
+          <aside class="lg:col-span-4" aria-label="Community links">
+            <div class="border-b border-line px-5 py-4 md:px-7"><p class="label">Community</p></div>
+            <a href={LINKS.discord} rel="noopener" class="cell-link block border-b border-line px-5 py-4 md:px-7">Hackathon Discord <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href={LINKS.students} rel="noopener" class="cell-link block border-b border-line px-5 py-4 md:px-7">Students Collective (Telegram) <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href={LINKS.calendar} rel="noopener" class="cell-link block border-b border-line px-5 py-4 md:px-7">Hackathon calendar (Luma) <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="/education/events/assethub-hackathon-2025/" class="cell-link block px-5 py-4 md:px-7">Event record in our field log <span class="arrow" aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </section>
+    </article>
+    <CTASheet scene="build" />
+  </div>
+</BaseLayout>
+
+<style>
+  .plate { margin: 0; background: #000; }
+  .row { align-items: baseline; }
+  .row.key span:nth-child(2) { color: var(--accent); }
+  .crit { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .crit li { display: grid; grid-template-columns: 2.75rem 1fr; gap: .5rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+  .crit li .label { padding-top: .2rem; }
+  .bar { height: 1px; background: var(--line); position: relative; }
+  .bar span { position: absolute; inset: -1px auto -1px 0; width: var(--w); background: var(--grad, var(--accent)); }
+  .bar::before, .bar::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--line-2); }
+  .bar::before { left: 0; }
+  .bar::after { right: 0; }
+  .first { background: color-mix(in oklab, var(--accent) 5%, var(--ink)); }
+  .crew { position: relative; }
+  .ah :global(.crew img), .ah :global(img.logo) { filter: grayscale(1) contrast(1.05); transition: filter .25s; }
+  .ah :global(.crew:hover img), .ah :global(.cell-link:hover img.logo) { filter: none; }
+  @media (prefers-reduced-motion: reduce) { .ah :global(.crew img), .ah :global(img.logo) { transition: none; } }
+</style>

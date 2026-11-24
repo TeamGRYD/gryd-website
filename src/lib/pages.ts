@@ -4,6 +4,10 @@ export const PAGE_META: Record<string, { title: string; description: string; h?:
     title: 'GRYD: Web3 Community of Builders & Educators in India',
     description: 'GRYD (formerly Edgetributor SubDAO) builds open tools, curates Web3 projects and runs hackathons, workshops and meetups across India. Join or build with us.',
   },
+  '/events/AH2025/': {
+    title: 'Polkadot AssetHub Hackathon 2025 (Goa) | GRYD',
+    description: 'The AssetHub Hackathon we co-organised with MontaQ Labs: tracks, $3,000 prizes, rules, five city meetups, mentors, judges and the Goa finale.',
+  },
   '/contribute/': {
     title: 'Join GRYD: Contribute to Web3 Projects in India',
     description: 'Start contributing to open-source Web3: code, events, content and research. Learn by building with the GRYD collective in India.',

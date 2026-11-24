@@ -23,6 +23,8 @@ sources:
 
 The **Polkadot AssetHub Hackathon 2025** was organised by Edgetributor SubDAO (now GRYD) and MontaQ Labs, powered by the DOT Events Bounty. Builders worked on Polkadot AssetHub and PolkaVM smart contracts.
 
+**[Open the full event page →](/events/AH2025/)** Tracks, rules, meetups, mentors, judges and partners.
+
 ## Format
 | Stage | Dates | Where |
 |---|---|---|
