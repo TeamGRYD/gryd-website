@@ -32,7 +32,7 @@ sources:
     url: "https://github.com/polkadot-js/common/pull/1971"
 seo:
   title: "scure-sr25519: Audited sr25519 for JavaScript | GRYD"
-  description: "How GRYD curated funding and coordinated the Oak Security audit for Paul Miller's sr25519 library, now used by polkadot-js."
+  description: "How GRYD curated funding and coordinated the Oak Security audit for Paul Miller's scure-sr25519 library, now used by polkadot-js."
   keyword: "sr25519 javascript"
 ---
 

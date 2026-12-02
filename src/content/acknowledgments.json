@@ -12,7 +12,7 @@
     "id": "polkadot-js-merge",
     "quote": "sr25519: switch from wasm to micro-sr25519",
     "by": "polkadot-js/common, PR #1971",
-    "context": "Polkadot's core JavaScript library adopted the sr25519 package whose funding and audit we coordinated.",
+    "context": "Polkadot's core JavaScript library adopted scure-sr25519 (first published as micro-sr25519), whose funding and audit we coordinated.",
     "date": "8 Dec 2025",
     "url": "https://github.com/polkadot-js/common/pull/1971",
     "kind": "independent"
@@ -21,7 +21,7 @@
     "id": "ref-1165",
     "quote": "Passed with 100% aye votes",
     "by": "Polkadot OpenGov, referendum #1165",
-    "context": "Token holders approved the sr25519 development proposal we curated.",
+    "context": "Token holders approved the scure-sr25519 development proposal we curated.",
     "date": "Oct 2024",
     "url": "https://polkadot.subsquare.io/referenda/1165",
     "kind": "record"

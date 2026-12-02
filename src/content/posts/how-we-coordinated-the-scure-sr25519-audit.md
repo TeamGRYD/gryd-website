@@ -1,6 +1,6 @@
 ---
-title: "How we got the sr25519 JavaScript library funded and audited"
-description: "A case study in Polkadot OpenGov: funding Paul Miller's sr25519 library, coordinating an Oak Security audit through the dotPAL bounty, and what it cost."
+title: "How we got scure-sr25519 funded and audited"
+description: "A case study in Polkadot OpenGov: funding Paul Miller's scure-sr25519 library, coordinating an Oak Security audit through the dotPAL bounty, and what it cost."
 pubDate: 2026-10-14
 author: "GRYD"
 tags: ["polkadot", "opengov", "security", "case-study"]

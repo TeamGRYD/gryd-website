@@ -38,11 +38,11 @@ export const PAGE_META: Record<string, { title: string; description: string; h?:
   },
   '/business/': {
     title: 'Web3 Curation & Technical Reviews | GRYD Business',
-    description: "Every project we've curated, including the ones that didn't pass: sr25519, audit coordination, ZK SDKs, SolidityScan, Studio 54 and more.",
+    description: "Every project we've curated, including the ones that didn't pass: scure-sr25519 and its audit, ZK SDKs, SolidityScan, Studio 54 and more.",
   },
   '/business/technical-curations/': {
     title: 'Technical Curations: OpenGov & Audits | GRYD',
-    description: "Technical projects GRYD curated on Polkadot OpenGov, with outcomes: Paul Miller's sr25519, the Oak Security audit, ZUNNO, ZKAMA, SolidityScan.",
+    description: "Technical projects GRYD curated on Polkadot OpenGov, with outcomes: Paul Miller's scure-sr25519, its Oak Security audit, ZUNNO, ZKAMA, SolidityScan.",
   },
   '/business/non-technical-curations/': {
     title: 'Non-Technical Curations: Brands & Sports | GRYD',

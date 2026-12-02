@@ -118,7 +118,7 @@ const plainFaq = faqItems.map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') }
           [String(stats.events), 'events hosted, co-hosted or partnered', '/education/'],
           [niceFloor(stats.registrations), 'registrations on Luma*', '/education/'],
           [String(stats.workshopEditions), 'university workshop editions', '/education/workshops/'],
-          ['737k', 'monthly npm downloads of the sr25519 library we curated*', '/builders/scure-sr25519/'],
+          ['737k', 'monthly npm downloads of scure-sr25519, the library we curated*', '/builders/scure-sr25519/'],
         ].map(([v, l, h]) => (
           <a href={h} class="cell-link block p-5 md:p-7">
             <p class="display numtext-[clamp(2.6rem,6vw,4.8rem)] !font-[650]">{v}</p>
