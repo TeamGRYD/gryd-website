@@ -90,10 +90,10 @@ const plainFaq = faqItems.map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') }
         {index.map((it) => (
           <a href={it.href} class="cell-link group flex flex-col p-6 md:p-8">
             <div class="flex items-start justify-between"><span class="label num">§{it.n}</span><span class="arrow text-xl" aria-hidden="true">↗</span></div>
-            <div class="mx-auto my-8 w-40 md:w-48"><Iso scene={it.scene} /></div>
+            <div class="iso-box mx-auto my-8 h-40 w-40 md:h-48 md:w-48"><Iso scene={it.scene} /></div>
             <h2 class="title text-[2rem]">{it.title}</h2>
             <p class="mt-2 text-sm text-dim">{it.text}</p>
-            <p class="label label-fg mt-6">{it.count}</p>
+            <p class="label label-fg mt-auto pt-6">{it.count}</p>
           </a>
         ))}
       </div>

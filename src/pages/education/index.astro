@@ -25,9 +25,9 @@ const scenes = { meetup: 'city', workshop: 'educate', hackathon: 'build', 'hacke
       {types.map((t, i) => (
         <a href={`/education/${eventTypeMeta[t].slug}/`} class="cell-link group flex flex-col p-5 md:p-7">
           <div class="flex justify-between"><span class="label num">3.{i + 1}</span><span class="arrow" aria-hidden="true">↗</span></div>
-          <div class="mx-auto my-6 w-24 md:w-32"><Iso scene={scenes[t]} /></div>
+          <div class="iso-box mx-auto my-6 h-24 w-24 md:h-32 md:w-32"><Iso scene={scenes[t]} /></div>
           <h2 class="title text-xl md:text-2xl">{eventTypeMeta[t].title}</h2>
-          <p class="label mt-2">{events.filter((e) => e.data.type === t).length} logged</p>
+          <p class="label mt-auto pt-2">{events.filter((e) => e.data.type === t).length} logged</p>
         </a>
       ))}
     </nav>

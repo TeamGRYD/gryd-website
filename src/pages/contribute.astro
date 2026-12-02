@@ -31,7 +31,7 @@ const faqItems = [
         {ways.map(([k, t, d, href, scene]) => (
           <a href={href} class="cell-link flex flex-col p-6">
             <div class="flex justify-between"><span class="label num">{k}</span><span class="arrow" aria-hidden="true">↗</span></div>
-            <div class="mx-auto my-6 w-24"><Iso scene={scene} /></div>
+            <div class="iso-box mx-auto my-6 h-24 w-24"><Iso scene={scene} /></div>
             <h3 class="title text-xl">{t}</h3><p class="mt-2 text-sm text-dim">{d}</p>
           </a>
         ))}
