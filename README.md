@@ -1,88 +1,85 @@
 # gryd.wtf
 
-The GRYD website, built with Astro 7 as a static site. The spec is `../website_design.md`, the keywords are in `../keyword.md`, and the facts and sources come from `../research.md`.
+Source for [gryd.wtf](https://www.gryd.wtf), the website of **GRYD** (formerly Edgetributor SubDAO): a collective of Web3 builders, curators and educators from India.
 
-## Commands
+The site is static, built with [Astro 7](https://astro.build) and Tailwind CSS 4. Every project, curation and event on it links to a primary source, such as an on-chain referendum, a GitHub repository or an event page.
+
+## Getting started
+Requires Node 22.12 or later.
+
+```bash
+npm install
+npm run dev
+```
+
 | Command | What it does |
 |---|---|
-| `npm run dev` | Dev server. Unfilled placeholders show as dashed yellow boxes |
-| `npm run build` | Production build to `dist/`, plus the Pagefind search index |
-| `npm run preview` | Serve `dist/` locally |
-| `npm run check` | Type-check |
-| `npm run placeholders` | List unfilled placeholders (`PLACEHOLDERS=fail` exits 1 if any are left) |
-| `npm run import:events` | Import new GRYD-hosted events from the Luma calendar (never overwrites existing files) |
-| `node scripts/icons.mjs` | Regenerate favicon / touch icons from `public/favicon.svg` |
-
-## Filling placeholders
-Edit `src/data/placeholders.ts` and set `value` for each ID (PH-01 … PH-23). `value` can contain simple HTML, such as links.
-- **Unfilled:** dev shows a dashed box; production shows the fallback, or nothing.
-- **PH-14 (Rarible):** filling it un-hides the Rarible curation. Also edit `src/content/curations/rarible.md` with the details.
-- **PH-23:** the form endpoint (e.g. a Formspree URL). Until it is set, the forms show a disabled button and an X link.
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build to `dist/` and generate the Pagefind search index |
+| `npm run preview` | Serve the built site locally |
+| `npm run check` | Type-check the project |
+| `npm run placeholders` | List content that is still waiting for details (`PLACEHOLDERS=fail` exits 1 if any remain) |
+| `npm run import:events` | Import new GRYD events from the public Luma calendar (never overwrites existing files) |
+| `node scripts/icons.mjs` | Regenerate the favicon and touch icons from `public/favicon.svg` |
 
 ## Content
+All content is Markdown with typed frontmatter, validated in `src/content.config.ts`.
+
 | Folder | What it holds |
 |---|---|
-| `src/content/projects/` | Builders (category: ecosystem-collaboration / maintained / product) |
-| `src/content/curations/` | Business curations, with an outcome (passed / completed / rejected / pending) |
-| `src/content/events/` | Events. Only `highlight: true` events get their own page; the rest link to Luma |
-| `src/content/posts/` | Blog posts (`.md` / `.mdx`) |
-| `src/content/acknowledgments.json` | Social proof (independent sources only) |
+| `src/content/projects/` | Builders: tools built with ecosystems, tools we maintain, and our own products |
+| `src/content/curations/` | Business curations, each with an outcome (passed, completed, rejected or not submitted) |
+| `src/content/events/` | Events. Only events with `highlight: true` get their own page; the rest link to Luma |
+| `src/content/posts/` | Blog posts (`.md` or `.mdx`) |
+| `src/content/acknowledgments.json` | Mentions from independent sources |
 
-Every project, curation and event needs at least one `sources` entry. The build fails without one.
+Every project, curation and event needs at least one `sources` entry, and the build fails without one. Sources are shown on each page under **Proof**.
 
-## Agents mode
-`src/integrations/agent-markdown.mjs` runs after the build. It turns each page's `<main>` into `/<path>.md` and writes `llms.txt` and `llms-full.txt`. `AGENTS.md`, `/data/*.json`, `feed.xml`, `feed.json` and `robots.txt` are Astro endpoints in `src/pages/`.
+### Pending details
+Some details are still being confirmed. They live in `src/data/placeholders.ts`. To fill one, set its `value`, which can contain simple HTML such as links. Until a value is set:
+- production shows the entry's fallback text, or hides that part of the page;
+- in dev, open any page with `?ph` to see where the missing details go.
 
-## Deploy (Cloudflare Pages recommended)
-- **Build command:** `npm run build`
-- **Output folder:** `dist`
-- **Node:** 22.12 or later
+Two entries switch features on:
+- **PH-23** is the form endpoint (for example a Formspree URL). Until it is set, the Contribute and Delegate pages ask visitors to message [@TeamGRYD](https://x.com/TeamGRYD) on X instead of showing a form.
+- **PH-14** un-hides the Rarible curation. Also fill in `src/content/curations/rarible.md`.
 
-`public/_headers` (caching, security, markdown content type) and `public/_redirects` (old gryd.wtf nav paths) are in Cloudflare Pages / Netlify format. After deploying, submit `https://www.gryd.wtf/sitemap-index.xml` to Google Search Console and Bing.
+## Pages for AI agents
+Every page also has a Markdown copy: add `.md` to the path, for example `/builders.md`. After each build, `src/integrations/agent-markdown.mjs` generates these copies along with `llms.txt` and `llms-full.txt`. `AGENTS.md`, the `/data/*.json` endpoints, the RSS and JSON feeds and `robots.txt` are generated from `src/pages/`. The site's **Agents** tab lists them all.
 
-## Design system: "drawing set"
-The site is laid out as a set of engineering drawings. Base reference: Heron AI. Other Awwwards references are noted in brackets.
+## Deploy
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Output folder | `dist` |
+| Node | 22.12 or later |
 
-**Layout**
-- `.board` is the framed sheet. Each `.sheet` is a section, with "+" corner marks.
-- `.cells` builds hairline cell grids; `.guides` draws the 12-column construction lines.
-- Section headers (`SheetHead`) are numbered §01 … §10 [Turion].
-- The footer is laid out like a drawing's title block (`TitleBlock`).
-- A CAD-style status bar (`StatusBar`) holds the Visual/Agents tabs, a cursor readout and the Film/Paper theme switch.
+- **Cloudflare Pages / Netlify** read `public/_headers` (caching, security headers, Markdown content type) and `public/_redirects` (old gryd.wtf paths).
+- **Vercel** reads the same redirects from `vercel.json`.
 
-**Signature pieces**
+After the first deploy, submit `https://www.gryd.wtf/sitemap-index.xml` to Google Search Console and Bing Webmaster Tools.
+
+## Design
+The site is laid out as a set of engineering drawings:
+- each section is a numbered sheet with hairline cell grids;
+- the footer is a drawing title block;
+- a CAD-style status bar holds the Visual/Agents tabs and the theme switch.
+
 | Component | What it does |
 |---|---|
-| `Wordmark` | GRYD drawn on its own 23×7 cell grid, assembles on load [Neutomni / Noomo] |
-| `Iso` | Isometric line drawings generated from boxes; strokes draw in on scroll |
-| `OrbitMap` | Ecosystem orbit diagram [Turion] |
-| `Stamp` | Curation outcome stamps |
-| `FieldLog` | Events as a departures-board table |
-| `Dim` | Dimension-line annotations |
-| Fading statement | Words fade from grey to white as you scroll [Aevion] |
-| Sheet index | Tiles that double as section navigation [Varsity] |
+| `Wordmark` | The GRYD logo drawn on a 23×7 cell grid; it assembles on load |
+| `Iso` | Isometric line drawings built from boxes; their strokes draw in on scroll |
+| `OrbitMap` | Diagram of the ecosystems we've built or taught in |
+| `Stamp` | Outcome stamps for curations |
+| `FieldLog` | The events table |
+| `SheetHead` / `TitleBlock` / `StatusBar` | Section headers, footer and status bar |
 
-**Type and colour**
-- Archivo variable (width 100–125, weight 400–800) for text and headings.
-- Instrument Serif italic for emphasis words.
-- JetBrains Mono for labels.
-- All fonts are subset and self-hosted in `public/fonts/`.
-- Signal lime is the accent; red is the "redline" colour for annotations and failed outcomes.
-- Two themes: dark "film" (default) and light "paper".
+- **Type:** Archivo (variable width and weight) for text, an italic serif for emphasis and a monospace for labels. All three are subset and self-hosted in `public/fonts/`.
+- **Colour:** two themes, a dark "film" (the default) and a light "paper", each with a lilac accent and a red for annotations and failed outcomes.
+- **Motion:** CSS scroll-driven animations only. Browsers without support get a static page, and `prefers-reduced-motion` turns all motion off. `animation-timeline` sits in separate rules on purpose: the CSS minifier would otherwise fold it into the `animation` shorthand, and Chrome then drops the animation.
 
-**Motion**
-- Built from CSS scroll-driven animations, so it is progressive: without support, the page is static.
-- `prefers-reduced-motion` turns all motion off.
-- `animation-timeline` lives in separate rules on purpose: the CSS minifier would otherwise fold it into the `animation` shorthand, and Chrome then drops the animation.
+## Performance
+Lighthouse on mobile scores 99–100 for Performance and 100 for Accessibility, Best Practices and SEO across the main templates. LCP is about 1.5–1.8 s on simulated slow 4G, and CLS is 0.
 
-## Lighthouse (mobile, local gzip server, 2026-10-15, redesign)
-Measured on 14 templates (home, builders, business, education, hackathons, a project, a curation, an event, the blog, a post, contribute, delegate, about, agents):
-
-| Category | Score |
-|---|---|
-| Performance | 99–100 |
-| Accessibility | 100 |
-| Best practices | 100 |
-| SEO | 100 |
-
-LCP is 1.5–1.8 s under simulated slow 4G, and CLS is 0.
+## Contributing
+Found a mistake or a broken source link? Open an issue or a pull request, or message [@TeamGRYD](https://x.com/TeamGRYD) on X.
