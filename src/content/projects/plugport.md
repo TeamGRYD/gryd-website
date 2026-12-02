@@ -2,10 +2,10 @@
 name: "PlugPort"
 category: product
 role: launched
+roleLabel: "Built by GRYD"
 ecosystems: ["Monad"]
 summary: "Upgrade your apps to dApps within seconds. One protocol port for every database: MongoDB, SQL and Redis wire protocols with verifiable storage on MonadDb."
 status: in-development
-statusPlaceholder: PH-10
 statusVerifiedOn: 2026-10-15
 years: "2026"
 links:
@@ -13,7 +13,6 @@ links:
   github: "https://github.com/PlugPort-Protocol/plugport"
   docs: "https://wiki.plugport.wtf"
 stack: ["TypeScript", "MonadDb", "Node.js / Python / Go SDKs"]
-placeholders: ["PH-10"]
 featured: true
 order: 6
 sources:
@@ -28,7 +27,7 @@ seo:
 ---
 
 ## What it is
-PlugPort is a multi-protocol database that **speaks MongoDB, Postgres, MySQL and Redis wire protocols natively** and stores every write in a Merkle Patricia Trie on **MonadDb**, so clients can request cryptographic proofs for the data they read.
+PlugPort is a GRYD product, built by our team. It is a multi-protocol database that **speaks MongoDB, Postgres, MySQL and Redis wire protocols natively** and stores every write in a Merkle Patricia Trie on **MonadDb**, so clients can request cryptographic proofs for the data they read.
 
 ## Features
 - Drop-in compatibility with mongosh, psql, mysql, redis-cli and their drivers (Prisma, Drizzle, ioredis, DBeaver).

@@ -2,17 +2,16 @@
 name: "Tychee"
 category: product
 role: launched
+roleLabel: "Built by GRYD"
 ecosystems: ["Stellar"]
 summary: "A card tokenization SDK and rewards platform on Stellar Soroban. Card data is encrypted locally and only encrypted payloads are stored on-chain."
 status: unknown
-statusPlaceholder: PH-11
 statusVerifiedOn: 2026-10-15
 years: "2026"
 links:
   live: "https://tychee.store"
   github: "https://github.com/Tychee-Labs/tychee"
 stack: ["TypeScript", "Stellar Soroban"]
-placeholders: ["PH-11"]
 featured: false
 order: 7
 sources:
@@ -27,7 +26,7 @@ seo:
 ---
 
 ## What it is
-Tychee is a **card tokenization SDK and rewards platform** built on Stellar's Soroban smart contracts. Card data is **encrypted locally** and only encrypted payloads go on-chain, for fast integration and user-owned security.
+Tychee is a GRYD product, built by our team. It is a **card tokenization SDK and rewards platform** built on Stellar's Soroban smart contracts. Card data is **encrypted locally** and only encrypted payloads go on-chain, for fast integration and user-owned security.
 
 ## Features
 - On-chain encrypted card storage, with keys derived from the user's Stellar key.
