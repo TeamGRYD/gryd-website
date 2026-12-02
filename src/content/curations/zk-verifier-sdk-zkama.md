@@ -25,4 +25,4 @@ seo:
 
 The PolkaZK Verifier SDK **won first prize at our [AssetHub Hackathon](/education/events/assethub-hackathon-2025/)**. A single CLI command compiles Circom circuits, runs a Groth16 setup and emits a verifier contract, and a JS/TS SDK exposes `verifyProof`.
 
-After the hackathon we curated a follow-up proposal, renamed **ZKAMA**, targeting Kusama AssetHub where PolkaVM was live. The budget was $49,440, including $12,480 for our curation work. Community reviewers supported the idea and pushed for a PolkaVM-native (Rust) verifier, Poseidon hashing, and a clear answer on how it differs from existing ZK grants. That feedback shaped the roadmap.
+After the hackathon we curated a follow-up proposal, renamed **ZKAMA**, targeting Kusama AssetHub where PolkaVM was live. The requested budget was $49,440. Community reviewers supported the idea and pushed for a PolkaVM-native (Rust) verifier, Poseidon hashing, and a clear answer on how it differs from existing ZK grants. That feedback shaped the roadmap.

@@ -5,7 +5,7 @@ client: "SolidityScan"
 ecosystem: "Polkadot (BiFrost, Moonbeam, Hydration, Unique)"
 outcome: rejected
 outcomeNote: "Rejected on-chain on 19 Dec 2024 (85.6% nay)."
-ourRole: "Curation (ecosystem and OpenGov introduction, scoping) and operations (contact points with each chain, Frontier/Substrate expertise). Fee: 5% curation + 5% ops."
+ourRole: "Curation (ecosystem and OpenGov introduction, scoping) and operations (contact points with each chain, Frontier/Substrate expertise)."
 date: 2024-11-18
 dateLabel: "Nov – Dec 2024"
 proposalUrl: "https://polkadot.subsquare.io/referenda/1300"
@@ -19,6 +19,6 @@ seo:
   keyword: "smart contract security polkadot"
 ---
 
-SolidityScan approached us to integrate with the Edgeware EdgeEVM explorer. We suggested starting with four EVM-enabled parachains (BiFrost, Moonbeam, Hydration and Unique Network) before an ecosystem-wide rollout. The proposal asked for **11,000 USDC**: a $2,500 integration fee per explorer plus 1,000 USDC for curation and operations.
+SolidityScan approached us to integrate with the Edgeware EdgeEVM explorer. We suggested starting with four EVM-enabled parachains (BiFrost, Moonbeam, Hydration and Unique Network) before an ecosystem-wide rollout. The proposal asked for **11,000 USDC** to integrate SolidityScan with the four explorers.
 
 **OpenGov rejected it** (14.4% aye / 85.6% nay). We publish it because unsuccessful curations are part of an honest track record.
