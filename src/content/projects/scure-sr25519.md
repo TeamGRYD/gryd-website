@@ -47,6 +47,6 @@ Polkadot's JavaScript tooling relied on WASM bindings for sr25519 signatures. A 
 ## Outcome
 - Audit reports for v1.0 (with differential fuzzing) on 12 June 2025 and v1.5 on 22 August 2025.
 - **polkadot-js/common switched from WASM to this library** (PR #1971, merged 8 December 2025).
-- The npm package `@scure/sr25519` had 470,879 downloads in the 30 days to 12 October 2026.
+- The npm package `@scure/sr25519` had 737,631 downloads in November 2026.
 
 The library's own README records that "the audit has been funded by Polkadot, coordinated by Edgeware".

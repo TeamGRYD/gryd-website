@@ -85,5 +85,5 @@ export const PAGE_META: Record<string, { title: string; description: string; h?:
     description: 'Get in touch with GRYD: collaborations, workshops at your college, hackathon partnerships and project delegation.',
   },
   '/search/': { title: 'Search | GRYD', description: 'Search GRYD projects, curations, events and blog posts.' },
-  '/privacy/': { title: 'Privacy | GRYD', description: 'How gryd.wtf handles data: no cookies, privacy-friendly analytics, form data used only to reply to you.' },
+  '/privacy/': { title: 'Privacy | GRYD', description: 'How gryd.wtf handles data: no cookies, no analytics or trackers, and form data used only to reply to you.' },
 };

@@ -5,7 +5,7 @@ start: 2025-05-31T11:30:00.000Z
 end: 2025-05-31T12:30:00.000Z
 city: "New Delhi"
 region: "Delhi"
-venue: "91Springboard Jhandewalan, New Delhi"
+venue: "91Springboard Jhandewalan"
 online: false
 role: co-host
 partners: ["Polkadot","Polkadot Delhi","Delhi NCR DAO","Coding Catalyst"]

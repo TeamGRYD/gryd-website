@@ -24,7 +24,7 @@ const cat = categoryMeta[d.category];
 const idx = all.indexOf(project) + 1;
 let [status] = statusLabel[d.status];
 if (d.statusPlaceholder && phValue(d.statusPlaceholder)) status = phValue(d.statusPlaceholder);
-const hideStatus = d.status === 'unknown' && d.category === 'product' && !(d.statusPlaceholder && phValue(d.statusPlaceholder));
+const hideStatus = d.status === 'unknown' && !(d.statusPlaceholder && phValue(d.statusPlaceholder));
 const related = all.filter((p) => p.id !== project.id && (p.data.category === d.category || p.data.ecosystems.some((e) => d.ecosystems.includes(e)))).slice(0, 3);
 const isApp = Boolean(d.links.live);
 const schema = {
@@ -53,12 +53,11 @@ const scene = d.category === 'product' ? 'agents' : d.role === 'curated' ? 'cura
           </div>
           <div class="hidden items-center justify-center p-10 lg:col-span-4 lg:flex"><div class="w-60"><Iso scene={scene} now /></div></div>
         </div>
-        <dl class="cells grid-cols-2 border-t border-line md:grid-cols-5">
+        <dl class:list={['cells grid-cols-2 border-t border-line', hideStatus ? 'md:grid-cols-3' : 'md:grid-cols-4']}>
           <div class="px-4 py-3 md:px-6"><dt class="label">Our role</dt><dd class="mt-1 text-sm">{d.roleLabel ?? roleLabel[d.role]}</dd></div>
-          <div class="px-4 py-3 md:px-6"><dt class="label">Status</dt><dd class="mt-1 text-sm">{hideStatus ? '—' : status}</dd></div>
+          {!hideStatus && <div class="px-4 py-3 md:px-6"><dt class="label">Status</dt><dd class="mt-1 text-sm">{status}</dd></div>}
           <div class="px-4 py-3 md:px-6"><dt class="label">Years</dt><dd class="num mt-1 text-sm">{d.years}</dd></div>
           <div class="px-4 py-3 md:px-6"><dt class="label">Ecosystem</dt><dd class="mt-1 text-sm">{d.ecosystems.join(' / ')}</dd></div>
-          <div class="hidden px-4 py-3 md:block md:px-6"><dt class="label">Verified</dt><dd class="num mt-1 text-sm">{fmtDate(d.statusVerifiedOn)}</dd></div>
         </dl>
       </header>
       <section class="sheet">
@@ -75,7 +74,6 @@ const scene = d.category === 'product' ? 'agents' : d.role === 'curated' ? 'cura
             <dl class="text-sm">
               {d.stack.length > 0 && <div class="border-b border-line px-5 py-4 md:px-7"><dt class="label">Stack</dt><dd class="mt-1">{d.stack.join(' · ')}</dd></div>}
               {d.funding.map((f) => <div class="border-b border-line px-5 py-4 md:px-7"><dt class="label">Funding</dt><dd class="mt-1"><a href={f.url} rel="noopener" class="text-accent hover:underline">{f.program}</a>{f.amount && <span class="num block text-dim">{f.amount}</span>}</dd></div>)}
-              <div class="px-5 py-4 md:px-7"><dt class="label">Machine-readable</dt><dd class="mt-1"><a href={`/builders/${project.id}.md`} class="font-mono text-dim hover:text-accent">/builders/{project.id}.md</a></dd></div>
             </dl>
           </aside>
         </div>

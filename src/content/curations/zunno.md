@@ -3,7 +3,7 @@ title: "ZUNNO: decentralised UNO on Polkadot"
 kind: technical
 client: "ZUNNO team"
 ecosystem: "Polkadot (Pop parachain)"
-outcome: pending
+outcome: not-submitted
 outcomePlaceholder: PH-12
 outcomeNote: "Posted for discussion on Polkassembly; no on-chain referendum found."
 ourRole: "Curation, DevOps guidance (architecture, Pop parachain integration) and non-technical operations (feedback collection, progress reports)."

@@ -5,7 +5,7 @@ start: 2025-10-10T11:30:00.000Z
 end: 2025-10-10T14:30:00.000Z
 city: "Hyderabad"
 region: "Telangana"
-venue: "Draper Startup House for Entrepreneurs - Hyderabad"
+venue: "Draper Startup House for Entrepreneurs"
 online: false
 role: co-host
 partners: ["Polkadot","Hyderabad DAO"]

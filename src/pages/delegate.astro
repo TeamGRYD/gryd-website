@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SheetHead from '../components/SheetHead.astro';
 import Placeholder from '../components/Placeholder.astro';
+import { PLACEHOLDERS } from '../data/placeholders';
 import IntakeForm from '../components/IntakeForm.astro';
 import Notes from '../components/Notes.astro';
 import { PAGE_META } from '../lib/pages';
@@ -42,7 +43,7 @@ const faqItems = [
           <p class="mt-8 text-dim">Before you write: read <a href="/business/" class="text-accent underline underline-offset-4">every curation we've done</a> and <a href="/blog/why-some-of-our-opengov-proposals-were-rejected/" class="text-accent underline underline-offset-4">why some didn't pass</a>.</p>
         </div>
         <div class="pad">
-          <p class="label">Form D-01 · Project intake</p>
+          <p class="label">{PLACEHOLDERS['PH-23'].value ? 'Form D-01 · Project intake' : 'D-01 · Get in touch'}</p>
           <div class="mt-6"><IntakeForm formName="delegate" submitLabel="Send project" fields={[
             { name: 'name', label: 'Your name', required: true },
             { name: 'email', label: 'Email', type: 'email', required: true },

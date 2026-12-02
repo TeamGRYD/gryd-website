@@ -9,7 +9,7 @@ const from = encodeURIComponent(Astro.url.pathname);
     <a href="/" id="mode-visual" class:list={['tab', { on: !agentMode }]} aria-current={!agentMode ? 'true' : undefined}>Visual</a>
     <a href={agentMode ? '/agents/' : `/agents/?from=${from}`} class:list={['tab', { on: agentMode }]} aria-current={agentMode ? 'true' : undefined}>Agents</a>
   </div>
-  <span class="sb-item grow"><span class="dot" aria-hidden="true"></span> Season 03 · in session</span>
+  <span class="sb-item grow"><span class="dot" aria-hidden="true"></span> Web3 collective · India</span>
   <button type="button" id="theme-toggle" class="sb-item sb-btn" aria-label="Film / Paper: switch colour theme"><span aria-hidden="true">◐</span><span class="hide-sm">Film / Paper</span></button>
 </div>
 

@@ -35,12 +35,12 @@ const scene = { meetup: 'city', workshop: 'educate', hackathon: 'build', 'hacker
     )}
     {groupBy ? groups.map((g) => (
       <section class="sheet" aria-labelledby={slugify(g.name)}>
-        <SheetHead n={n} title={g.name} id={slugify(g.name)} meta={`${g.items.length} entries`} />
+        <SheetHead n={n} title={g.name} id={slugify(g.name)} meta={`${g.items.length} ${g.items.length === 1 ? 'entry' : 'entries'}`} />
         <FieldLog events={g.items} caption={g.name} />
       </section>
     )) : (
       <section class="sheet" aria-labelledby="all">
-        <SheetHead n={n} title="Field log" id="all" meta={`${list.length} entries`} />
+        <SheetHead n={n} title="Field log" id="all" meta={`${list.length} ${list.length === 1 ? 'entry' : 'entries'}`} />
         <FieldLog events={list} caption={m.title} />
       </section>
     )}

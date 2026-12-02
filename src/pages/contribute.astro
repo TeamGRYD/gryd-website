@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SheetHead from '../components/SheetHead.astro';
 import Placeholder from '../components/Placeholder.astro';
+import { PLACEHOLDERS } from '../data/placeholders';
 import IntakeForm from '../components/IntakeForm.astro';
 import Notes from '../components/Notes.astro';
 import Iso from '../components/Iso.astro';
@@ -52,7 +53,7 @@ const faqItems = [
           <p class="mt-6 text-sm text-dim">Students: our workshops started a <strong class="text-fg">Students Collective</strong> for builders who want to keep going after the event.</p>
         </div>
         <div class="pad">
-          <p class="label">Form C-01 · Contributor intake</p>
+          <p class="label">{PLACEHOLDERS['PH-23'].value ? 'Form C-01 · Contributor intake' : 'C-01 · Get in touch'}</p>
           <div class="mt-6"><IntakeForm formName="contribute" submitLabel="Send" fields={[
             { name: 'name', label: 'Name', required: true },
             { name: 'email', label: 'Email', type: 'email', required: true },

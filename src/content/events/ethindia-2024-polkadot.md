@@ -5,7 +5,7 @@ start: 2024-12-06T00:00:00.000Z
 end: 2024-12-08T00:00:00.000Z
 city: "Bengaluru"
 region: "Karnataka"
-venue: "KTPO, Bengaluru"
+venue: "KTPO"
 role: sponsor-rep
 partners: ["DOT Events Bounty", "Devfolio"]
 attendanceReported: "~750 hackers at the event; 22 Polkadot-track projects"

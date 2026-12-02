@@ -57,7 +57,6 @@ const schema = {
           <aside class="lg:col-span-4" aria-label="Event facts">
             {d.partners.length > 0 && <div class="border-b border-line px-5 py-4 md:px-7"><p class="label">With</p><ul class="mt-2 space-y-1 text-sm">{d.partners.map((p) => <li>{p}</li>)}</ul></div>}
             {d.attendanceReported && <div class="border-b border-line px-5 py-4 md:px-7"><p class="label">Attendance (reported)</p><p class="mt-1 text-sm">{d.attendanceReported}</p></div>}
-            <div class="px-5 py-4 md:px-7"><p class="label">Note</p><p class="mt-1 text-sm text-dim">Luma registrations are not verified attendance.</p></div>
           </aside>
         </div>
       </section>

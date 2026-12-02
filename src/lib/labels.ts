@@ -7,7 +7,7 @@ export const statusLabel: Record<CollectionEntry<'projects'>['data']['status'], 
   'in-development': ['In development', 'accent'],
   completed: ['Completed', 'success'],
   archived: ['Archived', 'plain'],
-  unknown: ['Status being verified', 'warn'],
+  unknown: ['', 'plain'],
 };
 
 export const roleLabel: Record<CollectionEntry<'projects'>['data']['role'], string> = {
@@ -15,7 +15,7 @@ export const roleLabel: Record<CollectionEntry<'projects'>['data']['role'], stri
   'co-built': 'Co-built',
   maintained: 'Maintained',
   curated: 'Curated',
-  launched: 'Launched',
+  launched: 'Our product',
 };
 
 export const outcomeLabel: Record<CollectionEntry<'curations'>['data']['outcome'], [string, Tone]> = {

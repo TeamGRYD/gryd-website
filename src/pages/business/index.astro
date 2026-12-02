@@ -26,7 +26,7 @@ const services = [
 ---
 <BaseLayout title={meta.title} description={meta.description} crumbs={[{ name: 'Business', href: '/business/' }]}>
   <div class="board">
-    <PageHero n="02" label="Business" title="Curation, reviews &" accent="delivery." lede="We help teams take projects through ecosystem funding, audits and launch. Here is every curation we've done, including the ones that didn't pass." scene="curate" meta={[['Curations', String(curations.length)], ['Passed / completed', String(passed)], ["Didn't pass", String(rejected)], ['Pending', String(pending)]]}>
+    <PageHero n="02" label="Business" title="Curation, reviews &" accent="delivery." lede="We help teams take projects through ecosystem funding, audits and launch. Here is every curation we've done, including the ones that didn't pass." scene="curate" meta={[['Curations', String(curations.length)], ['Passed / completed', String(passed)], ["Didn't pass", String(rejected)], ['Not submitted', String(pending)]]}>
       <a slot="actions" href="/delegate/" class="btn btn-accent">Delegate your project</a>
     </PageHero>
 
@@ -39,12 +39,12 @@ const services = [
     </section>
 
     <section class="sheet" aria-labelledby="technical">
-      <SheetHead n="2.1" title="Technical curations" id="technical" href="/business/technical-curations/" linkLabel="Open sheet" meta={`${technical.length} entries`} />
+      <SheetHead n="2.1" title="Technical curations" id="technical" href="/business/technical-curations/" linkLabel="Open sheet" meta={`${technical.length} ${technical.length === 1 ? 'entry' : 'entries'}`} />
       <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">{technical.map((c) => <CurationCard curation={c} n={curations.indexOf(c) + 1} />)}</div>
     </section>
 
     <section class="sheet" aria-labelledby="non-technical">
-      <SheetHead n="2.2" title="Non-technical curations" id="non-technical" href="/business/non-technical-curations/" linkLabel="Open sheet" meta={`${nonTechnical.length} entries`} />
+      <SheetHead n="2.2" title="Non-technical curations" id="non-technical" href="/business/non-technical-curations/" linkLabel="Open sheet" meta={`${nonTechnical.length} ${nonTechnical.length === 1 ? 'entry' : 'entries'}`} />
       <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">{nonTechnical.map((c) => <CurationCard curation={c} n={curations.indexOf(c) + 1} />)}</div>
     </section>
 
@@ -56,7 +56,7 @@ const services = [
           <p class="mt-4 max-w-xl text-dim">Every outcome links to the on-chain vote or the original discussion. <a href="/blog/why-some-of-our-opengov-proposals-were-rejected/" class="text-accent underline underline-offset-4">What we learned from the ones that didn’t pass →</a></p>
           <div class="mt-6"><Placeholder id="PH-19" /></div>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-6 p-10 lg:col-span-4"><Stamp outcome="passed" size="lg" /><Stamp outcome="rejected" size="lg" /><Stamp outcome="pending" size="lg" /></div>
+        <div class="flex flex-wrap items-center justify-center gap-6 p-10 lg:col-span-4"><Stamp outcome="passed" size="lg" /><Stamp outcome="rejected" size="lg" /><Stamp outcome="not-submitted" size="lg" /></div>
       </div>
     </section>
     <CTASheet title="Bring us your" accent="project." text="Tell us what you're building and where you need expertise. We'll tell you honestly whether we're the right fit." scene="delegate" />

@@ -19,7 +19,7 @@ sources:
     url: "https://github.com/TeamGRYD/Road2DevCon"
 ---
 
-**DevCon 8 comes to Mumbai on 3–6 November 2026.** On the road to it, GRYD runs the **Road to DevCon 8: Workshops Edition**, a community initiative that introduces engineering students to the Ethereum ecosystem with hands-on work on its dev tools and builder paradigms, and practical quests on the five pillars of CROPS.
+**DevCon 8 came to Mumbai on 3–6 November 2026.** On the road to it, GRYD ran the **Road to DevCon 8: Workshops Edition**, a community initiative that introduces engineering students to the Ethereum ecosystem with hands-on work on its dev tools and builder paradigms, and practical quests on the five pillars of CROPS.
 
 The first session took place at **ATLAS SkillTech University**, Kurla West, Mumbai, with **GrowSphere** and **Web3 Mumbai**. It had two workshops, two hands-on activities, quests, quizzes and take-away summaries. Luma lists **206 participants**.
 

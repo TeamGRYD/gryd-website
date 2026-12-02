@@ -33,4 +33,4 @@ For the **Road to DevCon 8** campaign before DevCon 8 in Mumbai (3–6 November 
 - A **leaderboard** and wallet connection.
 - A **wiki** with take-away summaries.
 
-It is open source under Apache-2.0 and is actively developed.
+It is open source under Apache-2.0; the last update was in November 2026.

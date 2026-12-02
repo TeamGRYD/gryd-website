@@ -9,7 +9,7 @@ const d = project.data;
 const H = headingLevel;
 let [status, tone] = statusLabel[d.status];
 if (d.statusPlaceholder && phValue(d.statusPlaceholder)) [status, tone] = [phValue(d.statusPlaceholder), 'success'];
-const hideStatus = d.statusPlaceholder && !phValue(d.statusPlaceholder) && d.status === 'unknown' && d.category === 'product';
+const hideStatus = d.status === 'unknown' && !(d.statusPlaceholder && phValue(d.statusPlaceholder));
 const toneCls = { success: 'tag-accent', warn: 'tag-amber', danger: 'tag-red', accent: 'tag-accent', plain: '' }[tone];
 ---
 <article class="spec cell-link flex h-full flex-col" data-ecosystems={d.ecosystems.join(' ').toLowerCase()}>

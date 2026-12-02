@@ -3,7 +3,7 @@ title: "ZK Verifier SDK (PolkaZK → ZKAMA)"
 kind: technical
 client: "Jatin Sahijwani & Anirudh Singh Chouhan"
 ecosystem: "Kusama / PolkaVM"
-outcome: pending
+outcome: not-submitted
 outcomePlaceholder: PH-13
 outcomeNote: "Post-hackathon proposal posted for discussion on Kusama Polkassembly; no on-chain referendum found."
 ourRole: "Post-hackathon curation: project management and operations, architecture/design/UX reviews, DevOps and QA."

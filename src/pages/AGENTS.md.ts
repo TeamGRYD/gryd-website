@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
 
 ## How to engage GRYD
 - Contribute: ${SITE.url}/contribute/
-- Delegate a project (intake form): ${SITE.url}/delegate/
+- Delegate a project: ${SITE.url}/delegate/
 ${email ? `- Email: ${email}\n` : ''}${community ? `- Community: ${community}\n` : ''}- X: ${SITE.social.x}
 - GitHub: ${SITE.social.github}
 - Events calendar: ${SITE.social.luma}

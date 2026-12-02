@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SheetHead from '../components/SheetHead.astro';
 import Placeholder from '../components/Placeholder.astro';
+import { isFilled } from '../data/placeholders';
 import CTASheet from '../components/CTASheet.astro';
 import { PAGE_META } from '../lib/pages';
 import { SITE } from '../lib/site';
@@ -53,10 +54,12 @@ const timeline = [
         ))}
       </ol>
     </section>
-    <section class="sheet" aria-labelledby="team">
-      <SheetHead n="8.2" title="Team" id="team" />
-      <div class="pad"><Placeholder id="PH-15"><p class="text-dim">Six core contributors, all active. Team profiles are coming soon.</p></Placeholder></div>
-    </section>
+    {isFilled('PH-15') && (
+      <section class="sheet" aria-labelledby="team">
+        <SheetHead n="8.2" title="Team" id="team" />
+        <div class="pad"><Placeholder id="PH-15" /></div>
+      </section>
+    )}
     <CTASheet />
   </div>
 </BaseLayout>

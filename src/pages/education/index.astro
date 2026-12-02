@@ -40,7 +40,7 @@ const scenes = { meetup: 'city', workshop: 'educate', hackathon: 'build', 'hacke
     )}
 
     <section class="sheet" aria-labelledby="log">
-      <SheetHead n="3.9" title="Complete field log" id="log" meta={`${events.length} entries · newest first`} />
+      <SheetHead n="3.9" title="Complete field log" id="log" meta={`${events.length} ${events.length === 1 ? 'entry' : 'entries'} · newest first`} />
       <FieldLog events={events} caption="All GRYD events" />
     </section>
     <CTASheet title="Bring a workshop to your" accent="campus." text="We've run two-day workshops at IITs and NITs and mentored and judged college hackathons. Tell us about your club." scene="educate" />
