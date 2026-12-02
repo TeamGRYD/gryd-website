@@ -17,7 +17,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
       {tags.map((t) => <a href={`/blog/tags/${t}/`} class="tag hover:text-fg">#{t}</a>)}
     </nav>
     <section class="sheet" aria-labelledby="notes">
-      <SheetHead n="4.0" title={`${posts.length} notes`} id="notes" meta="Newest first" />
+      <SheetHead n="4.0" title="All notes" id="notes" meta={`${posts.length} notes · newest first`} />
       <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">{posts.map((p, i) => <PostCard post={p} n={posts.length - i} />)}</div>
     </section>
     <CTASheet />

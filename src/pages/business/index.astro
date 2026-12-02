@@ -31,7 +31,7 @@ const services = [
     </PageHero>
 
     <section class="sheet" aria-labelledby="proc">
-      <SheetHead n="2.0" title="Procedures" id="proc" meta="What we do for teams" />
+      <SheetHead n="2.0" title="What we do for teams" id="proc" />
       <ol class="cells grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
         {services.map(([k, t, d]) => <li class="p-5 md:p-6"><p class="label num">{k}</p><h3 class="mt-6 font-semibold">{t}</h3><p class="mt-2 text-sm text-dim">{d}</p></li>)}
       </ol>
@@ -39,12 +39,12 @@ const services = [
     </section>
 
     <section class="sheet" aria-labelledby="technical">
-      <SheetHead n="2.1" title="Technical curations" id="technical" href="/business/technical-curations/" linkLabel="Open sheet" meta={`${technical.length} ${technical.length === 1 ? 'entry' : 'entries'}`} />
+      <SheetHead n="2.1" title="Technical curations" id="technical" href="/business/technical-curations/" meta={`${technical.length} ${technical.length === 1 ? 'entry' : 'entries'}`} />
       <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">{technical.map((c) => <CurationCard curation={c} n={curations.indexOf(c) + 1} />)}</div>
     </section>
 
     <section class="sheet" aria-labelledby="non-technical">
-      <SheetHead n="2.2" title="Non-technical curations" id="non-technical" href="/business/non-technical-curations/" linkLabel="Open sheet" meta={`${nonTechnical.length} ${nonTechnical.length === 1 ? 'entry' : 'entries'}`} />
+      <SheetHead n="2.2" title="Non-technical curations" id="non-technical" href="/business/non-technical-curations/" meta={`${nonTechnical.length} ${nonTechnical.length === 1 ? 'entry' : 'entries'}`} />
       <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">{nonTechnical.map((c) => <CurationCard curation={c} n={curations.indexOf(c) + 1} />)}</div>
     </section>
 

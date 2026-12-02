@@ -29,7 +29,7 @@ const filterCss = ecosystems.map((e) => e.toLowerCase()).map((e) => `main:has(in
     </form>
     {groups.map((g) => (
       <section class="sheet" aria-labelledby={categoryMeta[g.key].slug}>
-        <SheetHead n={g.n} title={categoryMeta[g.key].title} id={categoryMeta[g.key].slug} href={`/builders/${categoryMeta[g.key].slug}/`} linkLabel="Open sheet" meta={categoryMeta[g.key].lede} />
+        <SheetHead n={g.n} title={categoryMeta[g.key].title} id={categoryMeta[g.key].slug} href={`/builders/${categoryMeta[g.key].slug}/`} lede={categoryMeta[g.key].lede} />
         <div class="pgrid cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {g.items.map((p) => <ProjectCard project={p} n={projects.indexOf(p) + 1} />)}
         </div>

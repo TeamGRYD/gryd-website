@@ -29,7 +29,7 @@ const scene = { meetup: 'city', workshop: 'educate', hackathon: 'build', 'hacker
     <PageHero n={n} label={`Education · ${m.title}`} title={h1} accent={accent} lede={intro} scene={scene} meta={[[m.title, String(list.length)], ['Cities', String(cities.length)], ['Luma registrations', regs ? String(regs) : '—'], ['Write-ups', String(highlights.length)]]} />
     {highlights.length > 0 && (
       <section class="sheet" aria-labelledby="hl">
-        <SheetHead n={n} title="With full write-ups" id="hl" />
+        <SheetHead n={n} title="Featured" lede="Events with a full write-up." id="hl" />
         <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">{highlights.map((e) => <EventCard event={e} />)}</div>
       </section>
     )}
@@ -40,7 +40,7 @@ const scene = { meetup: 'city', workshop: 'educate', hackathon: 'build', 'hacker
       </section>
     )) : (
       <section class="sheet" aria-labelledby="all">
-        <SheetHead n={n} title="Field log" id="all" meta={`${list.length} ${list.length === 1 ? 'entry' : 'entries'}`} />
+        <SheetHead n={n} title="All events" id="all" meta={`${list.length} ${list.length === 1 ? 'entry' : 'entries'}`} />
         <FieldLog events={list} caption={m.title} />
       </section>
     )}

@@ -23,7 +23,7 @@ const copy = kind === 'technical'
       <a slot="actions" href={kind === 'technical' ? '/business/non-technical-curations/' : '/business/technical-curations/'} class="btn">{kind === 'technical' ? 'Non-technical' : 'Technical'} curations</a>
     </PageHero>
     <section class="sheet" aria-labelledby="list">
-      <SheetHead n={copy.n} title={`${items.length} ${items.length === 1 ? 'entry' : 'entries'}`} id="list" />
+      <SheetHead n={copy.n} title="All curations" meta={`${items.length} ${items.length === 1 ? 'entry' : 'entries'}`} id="list" />
       <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">{items.map((c) => <CurationCard curation={c} n={all.indexOf(c) + 1} />)}</div>
     </section>
     <CTASheet scene="delegate" />

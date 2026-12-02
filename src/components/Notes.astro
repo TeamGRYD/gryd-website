@@ -1,11 +1,11 @@
 ---
 /** FAQ as "General notes" on a drawing. */
 interface Props { items: { q: string; a: string }[]; n?: string; title?: string }
-const { items, n = '99', title = 'General notes' } = Astro.props;
+const { items, n = '99', title = 'Questions' } = Astro.props;
 import SheetHead from './SheetHead.astro';
 ---
 <section class="sheet" aria-labelledby={`notes-${n}`}>
-  <SheetHead n={n} title={title} id={`notes-${n}`} meta="FAQ" />
+  <SheetHead n={n} title={title} id={`notes-${n}`} lede="Common questions, answered." />
   <ol class="cells grid-cols-1 md:grid-cols-2">
     {items.map((it, i) => (
       <li class="pad">

@@ -1,17 +1,33 @@
 ---
-/** Drawing-sheet header: §number · title · sheet meta, with column ticks. */
-interface Props { n: string; title: string; meta?: string; href?: string; linkLabel?: string; id?: string; as?: 'h1' | 'h2' }
-const { n, title, meta, href, linkLabel = 'Open', id, as = 'h2' } = Astro.props;
+/**
+ * Section header: §number, a readable title, an optional one-line lede saying what the
+ * section holds, and sheet meta / a link on the right. Sits on a raised band so each
+ * new section is easy to spot while scrolling.
+ */
+interface Props { n: string; title: string; lede?: string; meta?: string; href?: string; linkLabel?: string; id?: string; as?: 'h1' | 'h2' }
+const { n, title, lede, meta, href, linkLabel = 'View all', id, as = 'h2' } = Astro.props;
 const H = as;
 ---
 <header class="sheet-head cells grid-cols-[4.5rem_1fr] md:grid-cols-[6rem_1fr_auto]">
-  <div class="pad-x flex items-center py-3"><span class="label label-fg num">§{n}</span></div>
-  <div class="pad-x flex items-center py-3"><H id={id} class="label label-fg !text-[0.6875rem]">{title}</H></div>
-  <div class="pad-x hidden items-center gap-6 py-3 md:flex">
-    {meta && <span class="label">{meta}</span>}
-    {href && <a href={href} class="label label-fg hover:text-accent">{linkLabel} ↗</a>}
+  <div class="pad-x pb-5 pt-6 md:pt-7"><span class="sh-n num">§{n}</span></div>
+  <div class="pad-x pb-5 pt-6 md:pt-7">
+    <H id={id} class="title text-[clamp(1.125rem,1.8vw,1.5rem)]">{title}</H>
+    {lede && <p class="mt-1.5 max-w-[60ch] text-sm text-dim">{lede}</p>}
+    {(meta || href) && (
+      <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 md:hidden">
+        {meta && <span class="label">{meta}</span>}
+        {href && <a href={href} class="label label-fg hover:text-accent">{linkLabel} ↗</a>}
+      </div>
+    )}
+  </div>
+  <div class="pad-x hidden flex-col items-end justify-end gap-2 pb-5 md:flex">
+    {meta && <span class="label text-right">{meta}</span>}
+    {href && <a href={href} class="label label-fg whitespace-nowrap hover:text-accent">{linkLabel} ↗</a>}
   </div>
 </header>
 <style>
-  .sheet-head { border-bottom: 1px solid var(--line); }
+  .sheet-head { border-top: 2px solid var(--accent); border-bottom: 1px solid var(--line); }
+  /* .cells paints every child with --ink; give the header cells their own raised tint. */
+  .sheet-head > * { background: color-mix(in oklab, var(--accent) 6%, var(--raise)); }
+  .sh-n { font-family: var(--font-mono); font-size: .8125rem; letter-spacing: .06em; color: var(--accent); }
 </style>
