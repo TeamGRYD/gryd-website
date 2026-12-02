@@ -1,6 +1,7 @@
 ---
 /** Ecosystem orbit map: GRYD at the centre, ecosystems on orbits, projects & events as points. */
 import { getProjects, getEvents } from '../lib/data';
+import { ECOSYSTEM_ICONS } from '../lib/ecosystemIcons';
 const projects = await getProjects();
 const events = await getEvents();
 const count = (eco: string) => projects.filter((p) => p.data.ecosystems.includes(eco)).length;
@@ -27,17 +28,21 @@ const nodes = rings.map((ring) => {
     {nodes.map((n) => (
       <g class="o-node">
         {n.sats.map((s) => <a href={s.href}><rect class="o-sat" x={s.x - 3} y={s.y - 3} width="6" height="6"><title>{s.name}</title></rect></a>)}
-        <line class="o-lead" x1={n.x} y1={n.y} x2={n.x} y2={n.y - 34} />
+        <line class="o-lead" x1={n.x} y1={n.y} x2={n.x} y2={n.y - 30} />
         <circle class="o-dot" cx={n.x} cy={n.y} r="5" />
-        <text class="o-name" x={n.x + 6} y={n.y - 40}>{n.eco.toUpperCase()}</text>
-        <text class="o-meta" x={n.x + 6} y={n.y - 28}>{n.p} PROJ · {n.e} EVT</text>
+        <g class="o-logo">
+          <title>{n.eco}</title>
+          <rect x={n.x - 16} y={n.y - 64} width="32" height="32" />
+          <path d={ECOSYSTEM_ICONS[n.eco]} transform={`translate(${n.x - 11} ${n.y - 59}) scale(${22 / 24})`} />
+        </g>
+        <text class="o-meta" x={n.x + 22} y={n.y - 44}>{n.p} PROJ · {n.e} EVT</text>
       </g>
     ))}
     <rect class="o-core" x={cx - 18} y={cy - 18} width="36" height="36" />
     <path class="o-core-grid" d={`M${cx - 6} ${cy - 18}v36M${cx + 6} ${cy - 18}v36M${cx - 18} ${cy - 6}h36M${cx - 18} ${cy + 6}h36`} />
     <text class="o-name" x={cx + 26} y={cy + 4}>GRYD</text>
   </svg>
-  <figcaption id="orbit-cap" class="label mt-3">Fig. 1: Ecosystems we've built in or taught in. Squares are projects; hover for names.</figcaption>
+  <figcaption id="orbit-cap" class="label mt-3">Fig. 1: Ecosystems we've built in or taught in. Logos mark each ecosystem; small squares are projects. Hover for names.</figcaption>
 </figure>
 <style>
   .orbit { overflow-x: auto; }
@@ -53,5 +58,8 @@ const nodes = rings.map((ring) => {
   .o-core { fill: var(--accent); }
   .o-core-grid { stroke: var(--accent-ink); stroke-width: 1; opacity: .5; }
   .o-name { fill: var(--text); font: 600 12px var(--font-mono); letter-spacing: .08em; }
+  .o-logo rect { fill: var(--ink); stroke: var(--line-2); stroke-width: 1; }
+  .o-logo path { fill: var(--text); }
+  .o-logo:hover path { fill: var(--accent); }
   .o-meta { fill: var(--dim); font: 10px var(--font-mono); letter-spacing: .06em; }
 </style>

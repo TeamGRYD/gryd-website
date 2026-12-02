@@ -6,6 +6,7 @@ import SheetHead from '../components/SheetHead.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
 import FieldLog from '../components/FieldLog.astro';
+import EcoIcon from '../components/EcoIcon.astro';
 import OrbitMap from '../components/OrbitMap.astro';
 import Notes from '../components/Notes.astro';
 import Placeholder from '../components/Placeholder.astro';
@@ -183,7 +184,7 @@ const plainFaq = faqItems.map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') }
           <h2 class="title text-[clamp(1.8rem,3.2vw,2.6rem)]">One collective, <span class="serif text-accent">many orbits.</span></h2>
           <p class="mt-5 text-dim">We started in Polkadot as Edgeware contributors. Since then we've built and taught across Ethereum, Stellar and Monad too.</p>
           <ul class="mt-8 space-y-2 text-sm">
-            {projects.slice(0, 6).map((p) => <li class="flex justify-between gap-3 border-b border-dashed border-line-2 pb-2"><a href={`/builders/${p.id}/`} class="hover:text-accent">{p.data.name}</a><span class="label">{p.data.ecosystems[0]}</span></li>)}
+            {projects.slice(0, 6).map((p) => <li class="flex justify-between gap-3 border-b border-dashed border-line-2 pb-2"><a href={`/builders/${p.id}/`} class="hover:text-accent">{p.data.name}</a><EcoIcon name={p.data.ecosystems[0]} class="text-dim" /></li>)}
           </ul>
         </div>
         <div class="pad lg:col-span-8"><OrbitMap /></div>
