@@ -112,13 +112,13 @@ const plainFaq = faqItems.map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') }
 
     <!-- ═════════ §02 SPECIFICATION ═════════ -->
     <section class="sheet" aria-labelledby="s02">
-      <SheetHead n="02" title="By the numbers" id="s02" lede="Counts from our public records." meta="Measured, not estimated" />
+      <SheetHead n="02" title="By the numbers" id="s02" lede="From our public records." meta="Measured, not estimated" />
       <div class="cells grid-cols-2 lg:grid-cols-4">
         {[
           [String(stats.events), 'events hosted, co-hosted or partnered', '/education/'],
           [niceFloor(stats.registrations), 'registrations on Luma*', '/education/'],
           [String(stats.workshopEditions), 'university workshop editions', '/education/workshops/'],
-          ['737k', 'monthly npm downloads of scure-sr25519, the library we curated*', '/builders/scure-sr25519/'],
+          ['polkadot-js', 'runs on scure-sr25519, the library we curated', '/builders/scure-sr25519/'],
         ].map(([v, l, h]) => (
           <a href={h} class="cell-link block p-5 md:p-7">
             <p class="display numtext-[clamp(2.6rem,6vw,4.8rem)] !font-[650]">{v}</p>
@@ -126,7 +126,7 @@ const plainFaq = faqItems.map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') }
           </a>
         ))}
       </div>
-      <p class="label pad-x border-t border-line py-3">* Luma registrations are not verified attendance. npm: November 2026.</p>
+      <p class="label pad-x border-t border-line py-3">* Luma registrations are not verified attendance.</p>
     </section>
 
     <!-- ═════════ §03 ETHOS ═════════ -->
