@@ -24,11 +24,10 @@ const posts = await getPosts();
 const ackOrder = ['scure-readme', 'polkadot-js-merge', 'ref-1165', 'solidity-hackathon', 'jam-mumbai'];
 const acks = (await getCollection('acknowledgments')).sort((a, b) => ackOrder.indexOf(a.id) - ackOrder.indexOf(b.id));
 const stats = await getStats();
-const rejected = curations.filter((c) => c.data.outcome === 'rejected').length;
 
 const index = [
   { n: '01', title: 'Builders', href: '/builders/', count: `${projects.length} projects`, scene: 'build', text: 'Grant-funded tools, maintained libraries, launched products.' },
-  { n: '02', title: 'Business', href: '/business/', count: `${curations.length} curations`, scene: 'curate', text: `Proposal curation and audit coordination. ${rejected} didn't pass, and we show them.` },
+  { n: '02', title: 'Business', href: '/business/', count: `${curations.length} curations`, scene: 'curate', text: 'Proposal curation and audit coordination.' },
   { n: '03', title: 'Education', href: '/education/', count: `${stats.events} events`, scene: 'educate', text: 'Workshops, hackathons, hacker houses and meetups across India.' },
 ] as const;
 
